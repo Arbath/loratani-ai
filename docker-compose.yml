@@ -1,0 +1,35 @@
+services:
+  ai:
+    build:
+      context: .
+    image: loratani-ai:local
+    container_name: loratani-ai
+    restart: unless-stopped
+    init: true
+    env_file:
+      - .env
+    environment:
+      HOME: /tmp
+    ports:
+      - "${AI_BIND_ADDRESS:-127.0.0.1}:${AI_HOST_PORT:-8001}:8001"
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 512m
+    cpus: 1.0
+    pids_limit: 128
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks:
+      - loratani_ai_net
+
+networks:
+  loratani_ai_net:
+    name: loratani-ai-net

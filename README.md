@@ -56,6 +56,16 @@ python -m uvicorn app.main:app --port 8001 --reload
 
 `--reload` hanya untuk pengembangan. Gunakan `python -m` agar pip dan server memakai Python dari `.venv`.
 
+### Docker
+
+```bash
+cp .env.example .env               # lalu isi nilainya
+docker compose up -d --build
+docker compose logs -f ai
+```
+
+Service dapat diakses di `http://127.0.0.1:8001`. Container berjalan sebagai user non-root, hanya dipublikasikan ke loopback (`AI_BIND_ADDRESS` dan `AI_HOST_PORT` dapat diubah), dan `.env` tidak dimasukkan ke dalam image. Untuk produksi di VPS, pasang reverse proxy HTTPS di depan port tersebut.
+
 ## Konfigurasi
 
 | Variabel | Wajib | Default | Keterangan |
