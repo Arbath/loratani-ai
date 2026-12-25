@@ -27,3 +27,10 @@ class Condition(BaseModel):
     leaf_color: str
     leaf_condition: list[str]
     notes: str | None = None
+    variety: str | None = None
+    wide_m2: float | None = None
+    umur_tanaman: int | None = None
+    provinsi: str | None = None
+    kabupaten: str | None = None
+    kecamatan: str | None = None
+    desa: str | None = None
