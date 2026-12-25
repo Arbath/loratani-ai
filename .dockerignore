@@ -3,11 +3,14 @@
 .env
 .env.*
 .venv
-__pycache__
-*.py[cod]
+**/__pycache__
+**/*.py[cod]
 .pytest_cache
 .mypy_cache
 .ruff_cache
 README.md
 Dockerfile
 docker-compose.yml
+data
+tests
+scripts

@@ -26,7 +26,14 @@ class RecommendationService:
         self.context_providers = context_providers
 
     async def generate(self, condition: Condition) -> RecommendationList:
-        parts = [await p.get_context(condition) for p in self.context_providers]
+        parts = []
+        for provider in self.context_providers:
+            try:
+                parts.append(await provider.get_context(condition))
+            except Exception:
+                logger.exception(
+                    "%s dilewati untuk condition %s", type(provider).__name__, condition.id
+                )
         context = "\n\n".join(part for part in parts if part)
         result = await self.llm.ainvoke(build_messages(condition, context))
         if result is None:
