@@ -1,4 +1,5 @@
 from functools import lru_cache
+from pathlib import Path
 
 from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -20,6 +21,10 @@ class Settings(BaseSettings):
     # Callback ke Loratani
     loratani_base_url: str = Field(min_length=1)
     loratani_service_api_key: SecretStr = Field(min_length=1)
+
+    # RAG: folder data dan batas panjang kutipan pustaka
+    rag_dir: Path = Path("data")
+    rag_max_chars: int = Field(default=12000, ge=0)
 
 
 @lru_cache
