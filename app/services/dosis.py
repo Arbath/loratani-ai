@@ -133,6 +133,5 @@ class DosisProvider:
             f"- Paket majemuk: NPK 15-10-12 {baris['npk_15_10_12']} "
             f"ditambah Urea {baris['urea_pendamping_npk']}.\n"
             f"{_untuk_luas(baris, condition.wide_m2)}"
-            "Angka N, P, K dari sensor tidak boleh mengubah dosis ini.\n"
             "=== AKHIR DOSIS RESMI ==="
         )

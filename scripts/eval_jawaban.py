@@ -31,7 +31,7 @@ DIBUANG = ("rincian_dosis", "permentan_40_2007")
 
 def susun() -> list[dict]:
     aturan, diganti = re.subn(
-        r"Berikan 1 sampai 5 rekomendasi .*? petani\.", "Jawab pertanyaan petani dalam Bahasa Indonesia.", SYSTEM_PROMPT
+        r"Berikan 1 sampai 3 rekomendasi .*? petani\.", "Jawab pertanyaan petani dalam Bahasa Indonesia.", SYSTEM_PROMPT
     )
     if diganti != 1:
         raise SystemExit("Kalimat tugas di SYSTEM_PROMPT berubah; sesuaikan penggantinya di susun().")

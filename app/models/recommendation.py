@@ -4,8 +4,8 @@ from pydantic import BaseModel, Field
 
 
 class Recommendation(BaseModel):
-    title: str = Field(min_length=1, max_length=255, description="Judul singkat")
-    description: str = Field(min_length=1, description="Tindakan dan alasannya")
+    title: str = Field(min_length=1, max_length=255, description="Perintah singkat untuk petani")
+    description: str = Field(min_length=1, description="Apa yang dikerjakan, kapan, dan alasannya; 2 sampai 4 kalimat pendek")
 
 
 class RecommendationList(BaseModel):

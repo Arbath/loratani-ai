@@ -152,7 +152,17 @@ def test_pemicu():
     # Warna di form aplikasi: BWD skala 2 dan 3 pucat, 4 dan 5 cukup hijau.
     skala = ["#C2CF5A", "#93B43F", "#5F8F32", "#3A6626"]
     assert ["warna" in nama_kueri(leaf_color=w) for w in skala] == [True, True, False, False]
-    assert all(w in SYSTEM_PROMPT for w in skala)
+
+
+def test_data_yang_dilihat_model():
+    def data(**ubah):
+        return build_messages(Condition(**kondisi(**ubah)))[1].content
+
+    for hex_, skala in [("#C2CF5A", 2), ("#93b43f", 3), ("#5F8F32", 4), ("#3A6626", 5)]:
+        assert f'"leaf_color":"BWD skala {skala}"' in data(leaf_color=hex_)
+    assert "leaf_color" not in data(leaf_color="#4CAF50")  # contoh di dokumentasi API, bukan pilihan form
+    assert not re.search("#|nitrogen|fosfor|kalium|zone_id", data())
+    assert '"ph":6.2' in data()
 
 
 def test_nilai_tidak_valid():
@@ -323,7 +333,6 @@ def test_blok_dosis_persis(tmp_path):
         "tanam (bukan sekali tebar). Pilih SATU paket, jangan dijumlahkan:\n"
         "- Paket pupuk tunggal: Urea 350, SP-36 50, KCl 50.\n"
         "- Paket majemuk: NPK 15-10-12 250 ditambah Urea 275.\n"
-        "Angka N, P, K dari sensor tidak boleh mengubah dosis ini.\n"
         "=== AKHIR DOSIS RESMI ===")
 
 
