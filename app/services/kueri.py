@@ -55,8 +55,9 @@ _FASE = {
 
 
 def invalid_fields(condition: Condition) -> list[str]:
-    """Nama field sensor yang di luar rentang masuk akal (NaN ikut tertangkap)."""
-    return [f for f, (bawah, atas) in _BATAS.items() if not bawah <= getattr(condition, f) <= atas]
+    """Nama field sensor yang di luar rentang masuk akal (NaN ikut tertangkap). Yang tidak diukur dilewati."""
+    nilai = {f: getattr(condition, f) for f in _BATAS}
+    return [f for f, (bawah, atas) in _BATAS.items() if nilai[f] is not None and not bawah <= nilai[f] <= atas]
 
 
 def _kekuningan(warna: str) -> bool:

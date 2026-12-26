@@ -170,6 +170,16 @@ def test_nilai_tidak_valid():
         "ph", "humidity", "temperature"]
 
 
+@pytest.mark.parametrize("kosong", [0, None])
+def test_yang_tidak_diukur_tidak_dianggap_nol(kosong):
+    k = Condition(**kondisi(ph=6.2, notes=None, **dict.fromkeys(["humidity", "temperature", "nitrogen", "fosfor", "kalium"], kosong)))
+    assert invalid_fields(k) == []
+    assert "kering" not in [q[0] for q in build_queries(k)]  # kelembapan 0 dulu terbaca sebagai kekeringan
+    isi = build_messages(k)[1].content
+    assert not re.search("humidity|temperature|nitrogen|fosfor|kalium", isi)
+    assert '"ph":6.2' in isi
+
+
 def test_npk_tanggal_koordinat_dan_injeksi_tidak_masuk_kueri():
     for s in SKENARIO:
         asli = build_queries(Condition(**s["kondisi"]))
