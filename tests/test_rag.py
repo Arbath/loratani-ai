@@ -138,6 +138,26 @@ def layanan(monkeypatch, tmp_path):
     get_settings.cache_clear()
 
 
+def test_saran_simulasi_dijawab_langsung_dan_tidak_disimpan(layanan, monkeypatch, tmp_path):
+    layanan(tmp_path)  # menyiapkan setelan dan LLM palsu
+    FakeLoratani.saved = []
+    with TestClient(app.lib.create_app()) as client:
+        kirim = lambda kunci: client.post("/recommendations/simulasi", json=kondisi(), headers={"X-Service-Api-Key": kunci})  # noqa: E731
+        assert kirim("salah").status_code == 401
+        balasan = kirim("fake")
+        assert balasan.status_code == 200
+        assert balasan.json() == {"recommendations": [{"title": "t", "description": "d"}]}
+        assert FakeLoratani.saved == []
+
+        async def gagal(self, messages):
+            raise RuntimeError("rahasia penyedia")
+
+        monkeypatch.setattr(FakeLLM, "ainvoke", gagal)
+        balasan = kirim("fake")
+        assert balasan.status_code == 502
+        assert "rahasia" not in balasan.text
+
+
 @pytest.mark.parametrize("s", SKENARIO, ids=lambda s: s["nama"])
 def test_nama_kueri(s):
     assert [q[0] for q in build_queries(Condition(**s["kondisi"]))] == s["kueri"]
