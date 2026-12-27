@@ -407,7 +407,7 @@ def test_log_dosis_tidak_ditemukan(tmp_path, caplog):
     (dict(notes="pucuk kuning, payau, banjir, rebah"), ["daun_muda", "salin", "rendam", "fase"]),
     (dict(humidity=29.9), ["kering"]), (dict(humidity=30), ["fase", "uji_tanah"]),
     (dict(humidity=85), ["fase", "uji_tanah"]), (dict(humidity=85.1), ["genang", "fase"]),
-    (dict(ph=5.5), ["fase", "uji_tanah"]), (dict(ph=7.5), ["fase", "uji_tanah"]), (dict(ph=7.6), ["basa", "fase"]),
+    (dict(ph=5.5), ["fase", "uji_tanah"]), (dict(ph=7.0), ["fase", "uji_tanah"]), (dict(ph=7.1), ["basa", "fase"]),
     (dict(leaf_color="#C2CF5A", phase="pemasakan"), ["fase", "uji_tanah"]),
     (dict(leaf_color="#8A8C80"), ["fase", "uji_tanah"]), (dict(leaf_color="kuning"), ["fase", "uji_tanah"]),
 ])

@@ -118,7 +118,7 @@ def build_queries(condition: Condition) -> list[tuple[str, str, set[str]]]:
             {"ph_tanah", "keracunan_hara", "pemupukan", "pedoman_resmi"},
         ))
         hasil.append(("masam_genang", "perubahan pH tanah sawah masam setelah penggenangan", {"ph_tanah"}))
-    elif ph is not None and ph > 7.5:
+    elif ph is not None and ph > 7.0:  # padi sawah irigasi S1 5,5-7,0 (Petunjuk Teknis Evaluasi Lahan, 2011); sama dengan dashboard
         hasil.append((
             "basa",
             "kahat seng tanah alkalis pH tinggi zinc deficiency high pH calcareous alkaline soil",
