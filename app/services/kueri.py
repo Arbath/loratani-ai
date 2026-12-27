@@ -55,8 +55,9 @@ _FASE = {
 
 
 def invalid_fields(condition: Condition) -> list[str]:
-    """Nama field sensor yang di luar rentang masuk akal (NaN ikut tertangkap)."""
-    return [f for f, (bawah, atas) in _BATAS.items() if not bawah <= getattr(condition, f) <= atas]
+    """Nama field sensor yang di luar rentang masuk akal (NaN ikut tertangkap). Yang tidak diukur dilewati."""
+    nilai = {f: getattr(condition, f) for f in _BATAS}
+    return [f for f, (bawah, atas) in _BATAS.items() if nilai[f] is not None and not bawah <= nilai[f] <= atas]
 
 
 def _kekuningan(warna: str) -> bool:
@@ -117,7 +118,7 @@ def build_queries(condition: Condition) -> list[tuple[str, str, set[str]]]:
             {"ph_tanah", "keracunan_hara", "pemupukan", "pedoman_resmi"},
         ))
         hasil.append(("masam_genang", "perubahan pH tanah sawah masam setelah penggenangan", {"ph_tanah"}))
-    elif ph is not None and ph > 7.5:
+    elif ph is not None and ph > 7.0:  # padi sawah irigasi S1 5,5-7,0 (Petunjuk Teknis Evaluasi Lahan, 2011); sama dengan dashboard
         hasil.append((
             "basa",
             "kahat seng tanah alkalis pH tinggi zinc deficiency high pH calcareous alkaline soil",
