@@ -158,6 +158,45 @@ def test_saran_simulasi_dijawab_langsung_dan_tidak_disimpan(layanan, monkeypatch
         assert "rahasia" not in balasan.text
 
 
+def test_cadangan_dipakai_saat_provider_utama_gagal(layanan, monkeypatch, tmp_path):
+    dibuat = []
+
+    class DuaLLM(FakeLLM):
+        def __init__(self, **setelan):
+            self.setelan = setelan
+            dibuat.append(setelan)
+
+        async def ainvoke(self, messages):
+            if self.setelan["model"] == "fake":
+                if utama == "galat":
+                    raise RuntimeError("503 model tidak tersedia")
+                return None
+            if cadangan == "galat":
+                raise RuntimeError("cadangan juga mati")
+            return RecommendationList(recommendations=[Recommendation(title="cadangan", description="d")])
+
+    layanan(tmp_path)
+    monkeypatch.setattr(app.lib, "ChatOpenAI", DuaLLM)
+
+    def tanya(key):
+        dibuat.clear()
+        monkeypatch.setenv("AI_FALLBACK_API_KEY", key)
+        get_settings.cache_clear()
+        with TestClient(app.lib.create_app()) as client:
+            return client.post("/recommendations/simulasi", json=kondisi(), headers={"X-Service-Api-Key": "fake"})
+
+    cadangan = "jalan"
+    for utama in ("galat", "kosong"):
+        balasan = tanya("kunci-cadangan")
+        assert balasan.status_code == 200
+        assert balasan.json()["recommendations"][0]["title"] == "cadangan"
+    assert [d["max_retries"] for d in dibuat] == [0, 1]
+    assert dibuat[0]["timeout"] == 40 and "venice_parameters" in dibuat[1]["extra_body"]
+    cadangan = "galat"
+    assert tanya("kunci-cadangan").status_code == 502
+    assert tanya("  ").status_code == 502 and len(dibuat) == 1 and dibuat[0]["max_retries"] == 2
+
+
 @pytest.mark.parametrize("s", SKENARIO, ids=lambda s: s["nama"])
 def test_nama_kueri(s):
     assert [q[0] for q in build_queries(Condition(**s["kondisi"]))] == s["kueri"]

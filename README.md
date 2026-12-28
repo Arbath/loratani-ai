@@ -76,6 +76,9 @@ Service dapat diakses di `http://127.0.0.1:8001`. Container berjalan sebagai use
 | `AI_MODEL` | Ya | - | Nama model |
 | `AI_TEMPERATURE` | Tidak | `0.2` | Tingkat variasi jawaban |
 | `AI_TIMEOUT_SECONDS` | Tidak | `90` | Timeout per request ke provider |
+| `AI_FALLBACK_API_KEY` | Tidak | - | Key provider cadangan, dipakai saat provider utama gagal. Kosong = tanpa cadangan |
+| `AI_FALLBACK_BASE_URL` | Tidak | `https://api.venice.ai/api/v1` | Base URL provider cadangan |
+| `AI_FALLBACK_MODEL` | Tidak | `deepseek-v4-flash` | Model cadangan, harus mendukung function calling |
 | `AI_SERVICE_API_KEY` | Ya | - | Key untuk request masuk dari Loratani |
 | `LORATANI_BASE_URL` | Ya | - | Contoh: `http://localhost:3000/api` |
 | `LORATANI_SERVICE_API_KEY` | Ya | - | Key yang diterima Loratani saat callback |
