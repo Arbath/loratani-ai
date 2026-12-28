@@ -191,7 +191,7 @@ def test_cadangan_dipakai_saat_provider_utama_gagal(layanan, monkeypatch, tmp_pa
         assert balasan.status_code == 200
         assert balasan.json()["recommendations"][0]["title"] == "cadangan"
     assert [d["max_retries"] for d in dibuat] == [0, 1]
-    assert dibuat[0]["timeout"] == 40 and "venice_parameters" in dibuat[1]["extra_body"]
+    assert dibuat[0]["timeout"] == 25 and dibuat[0]["extra_body"] is None and "venice_parameters" in dibuat[1]["extra_body"]
     cadangan = "galat"
     assert tanya("kunci-cadangan").status_code == 502
     assert tanya("  ").status_code == 502 and len(dibuat) == 1 and dibuat[0]["max_retries"] == 2

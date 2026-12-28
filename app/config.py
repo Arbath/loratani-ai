@@ -18,7 +18,7 @@ class Settings(BaseSettings):
     # Cadangan bila provider utama gagal; mati selama key-nya kosong. Bawaannya Venice.
     ai_fallback_base_url: str = "https://api.venice.ai/api/v1"
     ai_fallback_api_key: SecretStr = SecretStr("")
-    ai_fallback_model: str = "deepseek-v4-flash"
+    ai_fallback_model: str = "deepseek-v4-1-flash-1214"
 
     # Key untuk request masuk dari Loratani
     ai_service_api_key: SecretStr = Field(min_length=1)
