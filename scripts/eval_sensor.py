@@ -149,7 +149,7 @@ async def susun(kondisi: dict[str, Condition], providers: list, catatan: Pencata
     if len(providers) != 2:
         raise SystemExit("Data RAG di data/ tidak lengkap atau rusak.")
     llm = LLMPencatat()
-    service = RecommendationService(llm, LorataniPalsu(), providers)
+    service = RecommendationService([llm], LorataniPalsu(), providers)
     pesan = []
     for nama, k in kondisi.items():
         await service.generate(k)
